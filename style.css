@@ -685,3 +685,415 @@ img {
 }
 
 
+/* ========================================
+   TASK 2 - PROGRAMS EXPERIENCE
+======================================== */
+
+/* Programs Hero */
+
+.programs-hero {
+    padding: 110px 0 85px;
+    text-align: center;
+    background:
+        radial-gradient(
+            circle at 85% 15%,
+            rgba(37, 185, 0, 0.12),
+            transparent 30%
+        ),
+        linear-gradient(135deg, #F7F9FF, #FFFFFF);
+}
+
+.programs-hero h1 {
+    max-width: 850px;
+    margin: 0 auto 20px;
+    color: var(--secondary);
+    font-size: clamp(36px, 5vw, 55px);
+    line-height: 1.2;
+}
+
+.programs-hero h1 span {
+    color: var(--primary);
+    display: block;
+}
+
+.programs-hero > .container > p {
+    max-width: 680px;
+    margin: 0 auto 30px;
+    color: var(--text);
+    font-size: 17px;
+}
+
+.programs-hero-note {
+    margin-top: 35px;
+    color: var(--secondary);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.programs-hero-note span {
+    color: var(--primary);
+}
+
+.programs-hero-note .hero-divider {
+    color: var(--border);
+    margin: 0 12px;
+}
+
+
+/* Active Navigation */
+
+.nav-links .active-link {
+    color: var(--primary);
+}
+
+
+/* Program Introduction */
+
+.program-intro {
+    text-align: center;
+    background: var(--white);
+}
+
+.program-intro h2,
+.program-section-heading h2,
+.program-comparison h2,
+.program-cta h2 {
+    color: var(--secondary);
+    font-size: clamp(28px, 4vw, 38px);
+    line-height: 1.25;
+    margin-bottom: 20px;
+}
+
+.program-intro p {
+    max-width: 790px;
+    margin: 0 auto;
+    color: var(--text);
+    font-size: 16px;
+}
+
+
+/* Detailed Programs */
+
+.program-details {
+    background: var(--background);
+}
+
+.program-section-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.program-section-heading p {
+    color: var(--text);
+}
+
+.detailed-program-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px;
+    align-items: stretch;
+}
+
+.detailed-program-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(16, 11, 80, 0.04);
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.detailed-program-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 35px rgba(16, 11, 80, 0.09);
+}
+
+
+/* Program Card Headers */
+
+.detailed-program-top {
+    padding: 35px;
+    color: var(--white);
+}
+
+.analytics-top {
+    background: linear-gradient(135deg, #100B50, #272078);
+}
+
+.development-top {
+    background: linear-gradient(135deg, #167C00, #25B900);
+}
+
+.large-program-icon {
+    display: block;
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.program-number {
+    display: inline-block;
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 800;
+    opacity: 0.85;
+    margin-bottom: 10px;
+}
+
+.detailed-program-top h3 {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.detailed-program-top p {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+
+/* Program Card Body */
+
+.detailed-program-body {
+    padding: 35px;
+}
+
+.detailed-program-body h4 {
+    color: var(--secondary);
+    font-size: 17px;
+    margin-bottom: 10px;
+}
+
+.detailed-program-body > p {
+    color: var(--text);
+    font-size: 14px;
+    margin-bottom: 28px;
+}
+
+
+/* Skills List */
+
+.skills-list {
+    list-style: none;
+    margin: 15px 0 30px;
+}
+
+.skills-list li {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--border);
+    color: var(--dark);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.skills-list li span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: #EAFBE5;
+    color: #1E9700;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+
+/* Program Focus */
+
+.program-focus {
+    padding: 20px;
+    margin-bottom: 25px;
+    background: var(--background);
+    border-left: 4px solid var(--primary);
+    border-radius: 8px;
+}
+
+.program-focus strong {
+    color: var(--primary);
+    font-size: 11px;
+    letter-spacing: 1.5px;
+}
+
+.program-focus p {
+    margin-top: 7px;
+    color: var(--text);
+    font-size: 13px;
+}
+
+.program-apply {
+    display: block;
+    text-align: center;
+}
+
+
+/* Program Comparison */
+
+.program-comparison {
+    text-align: center;
+    background: var(--white);
+}
+
+.comparison-intro {
+    max-width: 700px;
+    margin: 0 auto 40px;
+    color: var(--text);
+}
+
+.comparison-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    text-align: left;
+}
+
+.comparison-card {
+    padding: 35px;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    background: var(--background);
+}
+
+.comparison-card > span {
+    display: block;
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.comparison-card h3 {
+    color: var(--secondary);
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+
+.comparison-card p {
+    color: var(--text);
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.comparison-card strong {
+    color: #1E9700;
+    font-size: 13px;
+}
+
+
+/* Final Call To Action */
+
+.program-cta {
+    text-align: center;
+    background: var(--secondary);
+    color: var(--white);
+}
+
+.program-cta h2 {
+    color: var(--white);
+}
+
+.program-cta .eyebrow {
+    color: #75E85C;
+}
+
+.program-cta > .container > p:not(.cta-note) {
+    max-width: 650px;
+    margin: 0 auto 30px;
+    color: #D6D3F0;
+}
+
+.btn-cta {
+    background: var(--primary);
+    color: var(--white);
+    border: 2px solid var(--primary);
+}
+
+.btn-cta:hover {
+    background: var(--white);
+    color: var(--secondary);
+    border-color: var(--white);
+    transform: translateY(-3px);
+}
+
+.cta-note {
+    margin-top: 25px;
+    color: #75E85C;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+
+/* Tablet Responsiveness */
+
+@media (max-width: 900px) {
+
+    .detailed-program-grid {
+        grid-template-columns: 1fr;
+        max-width: 650px;
+        margin: 0 auto;
+    }
+
+    .comparison-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+/* Mobile Responsiveness */
+
+@media (max-width: 600px) {
+
+    .programs-hero {
+        padding: 75px 0 65px;
+    }
+
+    .programs-hero h1 {
+        font-size: 36px;
+    }
+
+    .programs-hero > .container > p {
+        font-size: 15px;
+    }
+
+    .programs-hero-note {
+        font-size: 12px;
+    }
+
+    .detailed-program-top {
+        padding: 27px;
+    }
+
+    .detailed-program-body {
+        padding: 25px;
+    }
+
+    .detailed-program-top h3 {
+        font-size: 24px;
+    }
+
+    .comparison-card {
+        padding: 25px;
+    }
+
+    .program-cta .btn {
+        display: block;
+        width: 100%;
+    }
+
+}
+
+.program-learn-more {
+    display: inline-block;
+    margin-top: 18px;
+    color: #1E9700;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.program-learn-more:hover {
+    color: var(--secondary);
+}
