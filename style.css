@@ -1097,3 +1097,535 @@ img {
 .program-learn-more:hover {
     color: var(--secondary);
 }
+
+
+/* ========================================
+   TASK 3 - INTERNSHIP TASKS EXPERIENCE
+======================================== */
+
+/* 1. INTERNSHIP HERO */
+
+.tasks-hero {
+    padding: 100px 0 85px;
+    text-align: center;
+    background:
+        radial-gradient(
+            circle at 85% 15%,
+            rgba(37, 185, 0, 0.12),
+            transparent 30%
+        ),
+        linear-gradient(135deg, #F7F9FF, #FFFFFF);
+}
+
+.tasks-hero h1 {
+    max-width: 900px;
+    margin: 0 auto 22px;
+    color: var(--secondary);
+    font-size: clamp(38px, 5vw, 58px);
+    line-height: 1.2;
+    letter-spacing: -1.5px;
+}
+
+.tasks-hero h1 span {
+    display: block;
+    color: var(--primary);
+}
+
+.tasks-hero > .container > p {
+    max-width: 750px;
+    margin: 0 auto 30px;
+    color: var(--text);
+    font-size: 17px;
+}
+
+.tasks-hero .btn {
+    margin-top: 5px;
+}
+
+
+/* Internship Statistics */
+
+.tasks-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    max-width: 650px;
+    margin: 55px auto 0;
+    gap: 20px;
+}
+
+.task-stat {
+    background: var(--white);
+    padding: 25px 15px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    box-shadow: 0 8px 25px rgba(16, 11, 80, 0.05);
+    transition: transform 0.3s ease;
+}
+
+.task-stat:hover {
+    transform: translateY(-5px);
+}
+
+.task-stat h3 {
+    color: var(--primary);
+    font-size: 35px;
+    line-height: 1.2;
+    margin-bottom: 5px;
+}
+
+.task-stat p {
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+
+/* 2. INTERNSHIP INTRODUCTION */
+
+.tasks-intro {
+    text-align: center;
+    background: var(--white);
+}
+
+.tasks-intro h2,
+.roadmap-heading h2,
+.tasks-cta h2 {
+    color: var(--secondary);
+    font-size: clamp(28px, 4vw, 38px);
+    line-height: 1.25;
+    margin-bottom: 20px;
+}
+
+.tasks-intro p {
+    max-width: 850px;
+    margin: 0 auto;
+    color: var(--text);
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+
+/* 3. INTERNSHIP ROADMAP */
+
+.internship-roadmap {
+    background: var(--background);
+}
+
+.roadmap-heading {
+    text-align: center;
+    margin-bottom: 65px;
+}
+
+.roadmap-heading > p {
+    color: var(--text);
+    font-size: 15px;
+}
+
+
+/* Roadmap Stages */
+
+.roadmap-stage {
+    margin-bottom: 65px;
+}
+
+.roadmap-stage:last-child {
+    margin-bottom: 0;
+}
+
+.stage-heading {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    padding: 25px;
+    margin-bottom: 30px;
+    background: var(--white);
+    border-radius: 13px;
+    border-left: 5px solid var(--primary);
+    box-shadow: 0 5px 20px rgba(16, 11, 80, 0.04);
+}
+
+.stage-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 55px;
+    height: 55px;
+    background: #EAFBE5;
+    color: #1E9700;
+    border-radius: 12px;
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.stage-heading > div {
+    flex: 1;
+}
+
+.stage-heading h3 {
+    color: var(--secondary);
+    font-size: 21px;
+    margin-bottom: 5px;
+}
+
+.stage-heading p {
+    color: var(--text);
+    font-size: 14px;
+}
+
+.stage-level {
+    display: inline-block;
+    flex-shrink: 0;
+    padding: 8px 13px;
+    background: #EAFBE5;
+    color: #1E9700;
+    border-radius: 30px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+
+/* 4. TASK CARDS GRID */
+
+.task-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    padding-left: 20px;
+}
+
+.internship-task-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--white);
+    padding: 30px;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    min-height: 285px;
+    transition: all 0.3s ease;
+}
+
+.internship-task-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--primary);
+    box-shadow: 0 15px 35px rgba(16, 11, 80, 0.08);
+}
+
+
+/* Current Task Highlight */
+
+.internship-task-card.task-current {
+    border: 2px solid var(--primary);
+    background: linear-gradient(
+        145deg,
+        #FFFFFF,
+        #F5FFF2
+    );
+}
+
+
+/* Task Card Header */
+
+.task-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+.task-number {
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.task-day {
+    padding: 7px 13px;
+    background: #EAFBE5;
+    color: #1E9700;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+
+/* Task Icons */
+
+.task-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 55px;
+    height: 55px;
+    background: #EAFBE5;
+    border-radius: 12px;
+    font-size: 27px;
+    margin-bottom: 20px;
+}
+
+
+/* Task Card Content */
+
+.internship-task-card h4 {
+    color: var(--secondary);
+    font-size: 19px;
+    line-height: 1.4;
+    margin-bottom: 12px;
+}
+
+.internship-task-card > p {
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+
+/* Task Card Footer */
+
+.task-card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 17px;
+    border-top: 1px solid var(--border);
+}
+
+.task-card-footer > span:first-child {
+    color: var(--secondary);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.task-level {
+    padding: 6px 10px;
+    background: #F0F1F8;
+    color: var(--secondary);
+    border-radius: 5px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+
+/* 5. FINAL CALL TO ACTION */
+
+.tasks-cta {
+    text-align: center;
+    background: var(--secondary);
+    color: var(--white);
+}
+
+.tasks-cta .eyebrow {
+    color: #75E85C;
+}
+
+.tasks-cta h2 {
+    color: var(--white);
+}
+
+.tasks-cta > .container > p:not(.tasks-tagline) {
+    max-width: 720px;
+    margin: 0 auto 30px;
+    color: #D6D3F0;
+    font-size: 15px;
+}
+
+.btn-task-cta {
+    display: inline-block;
+    padding: 14px 28px;
+    background: var(--primary);
+    color: var(--white);
+    border: 2px solid var(--primary);
+    border-radius: 7px;
+    font-weight: 700;
+    transition: all 0.3s ease;
+}
+
+.btn-task-cta:hover {
+    background: var(--white);
+    color: var(--secondary);
+    border-color: var(--white);
+    transform: translateY(-3px);
+}
+
+.tasks-tagline {
+    margin-top: 25px;
+    color: #75E85C;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+
+/* ========================================
+   TABLET RESPONSIVENESS
+======================================== */
+
+@media (max-width: 900px) {
+
+    .tasks-hero {
+        padding: 85px 0 70px;
+    }
+
+    .task-cards-grid {
+        gap: 18px;
+        padding-left: 0;
+    }
+
+    .internship-task-card {
+        padding: 25px;
+    }
+
+    .stage-heading {
+        gap: 15px;
+    }
+
+    .stage-level {
+        font-size: 9px;
+        text-align: center;
+    }
+
+}
+
+
+/* ========================================
+   MOBILE RESPONSIVENESS
+======================================== */
+
+@media (max-width: 600px) {
+
+    /* Hero */
+
+    .tasks-hero {
+        padding: 75px 0 60px;
+    }
+
+    .tasks-hero h1 {
+        font-size: 36px;
+        letter-spacing: -1px;
+    }
+
+    .tasks-hero > .container > p {
+        font-size: 15px;
+    }
+
+    /* Statistics */
+
+    .tasks-stats {
+        gap: 10px;
+        margin-top: 35px;
+    }
+
+    .task-stat {
+        padding: 18px 8px;
+    }
+
+    .task-stat h3 {
+        font-size: 27px;
+    }
+
+    .task-stat p {
+        font-size: 11px;
+    }
+
+    /* Introduction */
+
+    .tasks-intro {
+        padding: 65px 0;
+    }
+
+    .tasks-intro p {
+        font-size: 14px;
+    }
+
+    /* Roadmap */
+
+    .internship-roadmap {
+        padding: 65px 0;
+    }
+
+    .roadmap-heading {
+        margin-bottom: 40px;
+    }
+
+    .roadmap-heading > p {
+        font-size: 14px;
+    }
+
+    /* Stage heading */
+
+    .stage-heading {
+        flex-wrap: wrap;
+        padding: 20px;
+        gap: 12px;
+    }
+
+    .stage-number {
+        width: 45px;
+        height: 45px;
+        font-size: 17px;
+    }
+
+    .stage-heading > div {
+        flex-basis: calc(100% - 60px);
+    }
+
+    .stage-heading h3 {
+        font-size: 17px;
+    }
+
+    .stage-heading p {
+        font-size: 13px;
+    }
+
+    .stage-level {
+        margin-left: 57px;
+    }
+
+    /* Task cards */
+
+    .task-cards-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        padding-left: 0;
+    }
+
+    .internship-task-card {
+        padding: 25px;
+        min-height: 0;
+    }
+
+    .internship-task-card h4 {
+        font-size: 18px;
+    }
+
+    .internship-task-card > p {
+        font-size: 14px;
+    }
+
+    .task-card-footer {
+        align-items: flex-start;
+    }
+
+    /* Final CTA */
+
+    .tasks-cta {
+        padding: 65px 0;
+    }
+
+    .tasks-cta .btn {
+        display: block;
+        width: 100%;
+        text-align: center;
+    }
+
+    .tasks-tagline {
+        font-size: 11px;
+    }
+
+}
