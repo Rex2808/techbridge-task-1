@@ -1,0 +1,414 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Challenge Hub | TechBridge</title>
+
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+
+        <div class="container navbar">
+
+            <a href="index.html" class="logo">
+                <img src="./images/techbridge-logo.png"
+                     alt="TechBridge Logo">
+            </a>
+
+            <input type="checkbox"
+                   id="menu-toggle"
+                   class="menu-toggle">
+
+            <label for="menu-toggle"
+                   class="menu-icon"
+                   aria-label="Toggle navigation">
+
+                <span></span>
+                <span></span>
+                <span></span>
+
+            </label>
+
+            <nav class="nav-links" aria-label="Main navigation">
+
+                <a href="index.html#home">Home</a>
+                <a href="index.html#about">About</a>
+                <a href="programs.html">Programs</a>
+                <a href="tasks.html">Internship Tasks</a>
+                <a href="challenges.html" aria-current="page">Challenges</a>
+                <a href="index.html#internship">Internship</a>
+                <a href="index.html#contact">Contact</a>
+
+            </nav>
+
+            <a href="https://forms.gle/8EbdSy5ttGfLZfjv5"
+               class="btn btn-primary nav-apply"
+               target="_blank"
+               rel="noopener noreferrer">
+
+                Apply Now
+
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+    <main>
+
+        <!-- CHALLENGE HERO -->
+        <section class="challenge-hero">
+
+            <div class="container">
+
+                <span class="section-label">
+                    LEARN. BUILD. CHALLENGE YOURSELF.
+                </span>
+
+                <h1>TechBridge Challenge Hub</h1>
+
+                <p>
+                    Explore practical challenges designed to help you
+                    apply your skills, solve real-world problems and
+                    gain valuable experience.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================================
+             CHALLENGE CATALOGUE
+        ========================================== -->
+
+        <section class="challenge-section" id="challenge-catalogue">
+
+            <div class="container">
+
+                <!-- SECTION INTRODUCTION -->
+                <div class="challenge-section-heading">
+
+                    <span class="section-label">
+                        EXPLORE YOUR POTENTIAL
+                    </span>
+
+                    <h2>Find Your Next Challenge</h2>
+
+                    <p>
+                        Choose a challenge that matches your interests,
+                        develop practical skills and turn your knowledge
+                        into real-world experience.
+                    </p>
+
+                </div>
+
+
+                <!-- CHALLENGE STATISTICS -->
+                <div class="challenge-stats">
+
+                    <div class="challenge-stat">
+                        <h3>06</h3>
+                        <p>Available Challenges</p>
+                    </div>
+
+                    <div class="challenge-stat">
+                        <h3>02</h3>
+                        <p>Learning Tracks</p>
+                    </div>
+
+                    <div class="challenge-stat">
+                        <h3>03</h3>
+                        <p>Difficulty Levels</p>
+                    </div>
+
+                </div>
+
+
+                <!-- FILTER CONTROLS -->
+                <div class="challenge-filters">
+
+                    <!-- TRACK FILTER -->
+                    <div class="filter-group">
+
+                        <label for="track-filter">
+                            Filter by Track
+                        </label>
+
+                        <select id="track-filter">
+
+                            <option value="all">All Tracks</option>
+
+                            <option value="data-analytics">
+                                Data Analytics
+                            </option>
+
+                            <option value="web-development">
+                                Web Development
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- DIFFICULTY FILTER -->
+                    <div class="filter-group">
+
+                        <label for="difficulty-filter">
+                            Filter by Difficulty
+                        </label>
+
+                        <select id="difficulty-filter">
+
+                            <option value="all">
+                                All Difficulties
+                            </option>
+
+                            <option value="beginner">
+                                Beginner
+                            </option>
+
+                            <option value="intermediate">
+                                Intermediate
+                            </option>
+
+                            <option value="advanced">
+                                Advanced
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- RESET FILTERS -->
+                    <button type="button"
+                            id="reset-filters"
+                            class="btn btn-secondary">
+
+                        Reset Filters
+
+                    </button>
+
+                </div>
+
+
+                <!-- SEARCH -->
+                <div class="challenge-search">
+
+                    <input
+                        type="search"
+                        id="challenge-search"
+                        placeholder="Search challenges by name..."
+                        aria-label="Search challenges by name"
+                    >
+
+                </div>
+
+
+                <!-- RESULTS INFORMATION -->
+                <div class="challenge-results-info">
+
+                    <p aria-live="polite">
+
+                        Showing
+
+                        <strong id="challenge-count">6</strong>
+
+                        challenges
+
+                    </p>
+
+                </div>
+
+
+                <!-- =================================
+                     DYNAMIC CHALLENGE GRID
+
+                     JavaScript will generate all
+                     six challenge cards here.
+                ================================== -->
+
+                <div class="challenge-grid"
+                     id="challenge-grid">
+
+                    <!-- Challenge cards generated by JavaScript -->
+
+                </div>
+
+
+                <!-- NO RESULTS MESSAGE -->
+                <div class="no-challenges"
+                     id="no-challenges"
+                     hidden>
+
+                    <h3>No challenges found</h3>
+
+                    <p>
+                        Try changing your filters or search for another
+                        challenge.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- CHALLENGE DETAILS MODAL -->
+<div class="challenge-modal" id="challenge-modal" hidden>
+
+    <div class="challenge-modal-overlay"></div>
+
+    <div
+        class="challenge-modal-content"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modal-title"
+    >
+
+        <button
+            type="button"
+            class="modal-close"
+            id="modal-close"
+            aria-label="Close challenge details"
+        >
+            &times;
+        </button>
+
+        <div class="modal-header">
+            <span class="challenge-track" id="modal-track"></span>
+            <span class="challenge-difficulty" id="modal-difficulty"></span>
+        </div>
+
+        <h2 id="modal-title"></h2>
+
+        <p id="modal-description"></p>
+
+        <div class="modal-detail-section">
+            <h3>Challenge Objective</h3>
+            <p id="modal-objective"></p>
+        </div>
+
+        <div class="modal-detail-section">
+            <h3>Skills Required</h3>
+            <ul id="modal-skills"></ul>
+        </div>
+
+        <div class="modal-detail-section">
+            <h3>Tools Required</h3>
+            <ul id="modal-tools"></ul>
+        </div>
+
+        <div class="modal-detail-section">
+            <h3>Expected Deliverable</h3>
+            <p id="modal-deliverable"></p>
+        </div>
+
+        <div class="modal-duration">
+            <strong>Estimated Time:</strong>
+            <span id="modal-duration"></span>
+        </div>
+
+    </div>
+</div>
+
+
+    <!-- FOOTER -->
+    <footer class="footer" id="contact">
+
+        <div class="container footer-content">
+
+            <!-- FOOTER BRAND -->
+            <div class="footer-brand">
+
+                <img src="./images/techbridge-logo.png"
+                     alt="TechBridge Logo">
+
+                <p>Bridging Learning to Real-World Experience</p>
+
+                <p>By Baselink Services Limited</p>
+
+            </div>
+
+
+            <!-- QUICK LINKS -->
+            <div class="footer-links">
+
+                <h3>Quick Links</h3>
+
+                <a href="index.html">Home</a>
+
+                <a href="programs.html">Our Programs</a>
+
+                <a href="tasks.html">Internship Tasks</a>
+
+                <a href="challenges.html">Challenge Hub</a>
+
+            </div>
+
+
+            <!-- SOCIAL LINKS -->
+            <div class="footer-links">
+
+                <h3>Connect With Us</h3>
+
+                <a href="https://www.linkedin.com/company/techbridge-services/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    LinkedIn
+
+                </a>
+
+                <a href="https://www.facebook.com/p/Baselink-Services-100066771475783/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    Facebook
+
+                </a>
+
+                <a href="mailto:techbridgebaslink@gmail.com">
+
+                    techbridgebaslink@gmail.com
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- COPYRIGHT -->
+        <div class="footer-bottom">
+
+            <p>
+                &copy; 2026 TechBridge by Baselink Services Limited.
+                All rights reserved.
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- TASK 5 JAVASCRIPT -->
+    <script src="./challenges.js"></script>
+
+</body>
+
+</html>
