@@ -55,6 +55,7 @@ const internshipTasks = [
         title: "Build the TechBridge Intern Dashboard",
         description: "Develop an interactive dashboard for monitoring internship progress and exploring technologies.",
         status: "in-progress",
+        previousStatus: "in-progress",
         objective: "Build a dashboard with task tracking, progress calculations and an interactive technology explorer.",
         deliverable: "A responsive and interactive TechBridge Intern Dashboard."
     },
@@ -63,6 +64,7 @@ const internshipTasks = [
         title: "Upcoming Internship Task",
         description: "This assignment will be updated when the official Task 7 brief is released.",
         status: "not-started",
+        previousStatus: "not-started",
         objective: "Awaiting the official Task 7 requirements.",
         deliverable: "To be determined."
     },
@@ -71,33 +73,48 @@ const internshipTasks = [
         title: "Upcoming Internship Task",
         description: "This assignment will be updated when the official Task 8 brief is released.",
         status: "not-started",
+        previousStatus: "not-started",
         objective: "Awaiting the official Task 8 requirements.",
         deliverable: "To be determined."
     }
 ];
 
 
-// STEP 18: LOAD SAVED TASK PROGRESS
+
+/* STEP 18: LOAD SAVED TASK PROGRESS */
 
 const savedProgress = localStorage.getItem("techbridgeTaskProgress");
 
 if (savedProgress) {
 
-    const savedTasks = JSON.parse(savedProgress);
+    try {
 
-    internshipTasks.forEach(function (task) {
+        const savedTasks = JSON.parse(savedProgress);
 
-        const savedTask = savedTasks.find(function (saved) {
-            return saved.id === task.id;
+        internshipTasks.forEach(function (task) {
+
+            const savedTask = savedTasks.find(function (saved) {
+                return saved.id === task.id;
+            });
+
+            if (savedTask) {
+                task.status = savedTask.status;
+
+                task.previousStatus =
+                    savedTask.previousStatus ||
+                    (task.id === 6 ? "in-progress" : "not-started");
+            }
+
         });
 
-        if (savedTask) {
-            task.status = savedTask.status;
-        }
+    } catch (error) {
 
-    });
+        console.error("Unable to load saved task progress:", error);
+
+    }
 
 }
+
 
 
 // STEP 19: SAVE TASK PROGRESS
@@ -190,19 +207,27 @@ function renderTasks(taskList) {
                     View Task
                 </button>
 
-                ${
-                    task.status !== "completed"
-                    ? `
-                        <button
-                            type="button"
-                            class="complete-task-btn"
-                            data-complete-id="${task.id}"
-                        >
-                            Mark as Completed
-                        </button>
-                    `
-                    : ""
-                }
+               ${
+    task.status === "completed"
+    ? `
+        <button
+            type="button"
+            class="undo-task-btn"
+            data-undo-id="${task.id}"
+        >
+            Undo Completion
+        </button>
+    `
+    : `
+        <button
+            type="button"
+            class="complete-task-btn"
+            data-complete-id="${task.id}"
+        >
+            Mark as Completed
+        </button>
+    `
+}
 
             </div>
         `;
@@ -371,17 +396,12 @@ taskModalClose.addEventListener("click", closeTaskModal);
 taskModalOverlay.addEventListener("click", closeTaskModal);
 
 
-/* =========================================
-   STEP 11: TASK GRID INTERACTIONS
 
-   Handles:
-   - View Task
-   - Mark as Completed
-========================================= */
+// STEP 11: TASK GRID INTERACTIONS
 
 taskGrid.addEventListener("click", function (event) {
 
-    // VIEW TASK BUTTON
+    // VIEW TASK DETAILS
 
     const viewButton = event.target.closest(".view-task-btn");
 
@@ -401,7 +421,7 @@ taskGrid.addEventListener("click", function (event) {
     }
 
 
-    // MARK AS COMPLETED BUTTON
+    // MARK TASK AS COMPLETED
 
     const completeButton = event.target.closest(".complete-task-btn");
 
@@ -413,19 +433,41 @@ taskGrid.addEventListener("click", function (event) {
             return task.id === taskId;
         });
 
-        if (!selectedTask || selectedTask.status === "completed") {
-            return;
-        }
+        if (!selectedTask || selectedTask.status === "completed") return;
 
+        selectedTask.previousStatus = selectedTask.status;
         selectedTask.status = "completed";
 
         saveTaskProgress();
+        updateDashboard();
 
+        return;
+    }
+
+
+    // UNDO TASK COMPLETION
+
+    const undoButton = event.target.closest(".undo-task-btn");
+
+    if (undoButton) {
+
+        const taskId = Number(undoButton.dataset.undoId);
+
+        const selectedTask = internshipTasks.find(function (task) {
+            return task.id === taskId;
+        });
+
+        if (!selectedTask || selectedTask.status !== "completed") return;
+
+        selectedTask.status = selectedTask.previousStatus || "not-started";
+
+        saveTaskProgress();
         updateDashboard();
 
     }
 
 });
+
 
 
 /* =========================================
@@ -445,27 +487,46 @@ document.addEventListener("keydown", function (event) {
    STEP 13: TECHNOLOGY EXPLORER DATA
 ========================================= */
 
+
 const technologies = {
 
     nextjs: {
         title: "Next.js",
         category: "FRONTEND FRAMEWORK",
         description: "Next.js is a React framework used to build modern web applications. It provides features such as file-based routing, server-side rendering, static site generation and performance optimization.",
-        tools: ["React", "JavaScript", "TypeScript", "Node.js"]
+        tools: [
+            { name: "React", url: "https://react.dev/learn" },
+            { name: "JavaScript", url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide" },
+            { name: "TypeScript", url: "https://www.typescriptlang.org/docs/" },
+            { name: "Node.js", url: "https://nodejs.org/en/learn" },
+            { name: "Next.js Official Course", url: "https://nextjs.org/learn" }
+        ]
     },
 
     vue: {
         title: "Vue.js",
         category: "FRONTEND FRAMEWORK",
         description: "Vue.js is a progressive JavaScript framework used to build interactive user interfaces and single-page applications. It is known for its approachable syntax and flexible component-based architecture.",
-        tools: ["JavaScript", "HTML", "CSS", "Vue Router"]
+        tools: [
+            { name: "JavaScript", url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide" },
+            { name: "HTML", url: "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content" },
+            { name: "CSS", url: "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics" },
+            { name: "Vue Router", url: "https://router.vuejs.org/" },
+            { name: "Vue.js Official Guide", url: "https://vuejs.org/guide/" }
+        ]
     },
 
     angular: {
         title: "Angular",
         category: "FRONTEND FRAMEWORK",
         description: "Angular is a TypeScript-based web application framework developed by Google. It is commonly used to build large-scale, structured and maintainable enterprise applications.",
-        tools: ["TypeScript", "HTML", "CSS", "RxJS"]
+        tools: [
+            { name: "TypeScript", url: "https://www.typescriptlang.org/docs/" },
+            { name: "HTML", url: "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content" },
+            { name: "CSS", url: "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics" },
+            { name: "RxJS", url: "https://rxjs.dev/guide/overview" },
+            { name: "Angular Tutorials", url: "https://angular.dev/tutorials" }
+        ]
     },
 
     backend: {
@@ -473,16 +534,17 @@ const technologies = {
         category: "SERVER-SIDE DEVELOPMENT",
         description: "Backend development focuses on the server-side of an application. It handles business logic, database operations, authentication and APIs, allowing the frontend to communicate with application data and services.",
         tools: [
-            "Node.js",
-            "Express.js",
-            "Django",
-            "Flask",
-            "Laravel",
-            ".NET"
+            { name: "Node.js", url: "https://nodejs.org/en/learn" },
+            { name: "Express.js", url: "https://expressjs.com/en/starter/installing.html" },
+            { name: "Django", url: "https://docs.djangoproject.com/en/stable/intro/tutorial01/" },
+            { name: "Flask", url: "https://flask.palletsprojects.com/en/stable/tutorial/" },
+            { name: "Laravel", url: "https://laravel.com/docs" },
+            { name: ".NET", url: "https://learn.microsoft.com/en-us/dotnet/" }
         ]
     }
 
 };
+
 
 
 /* =========================================
@@ -504,6 +566,7 @@ const technologyTools = document.getElementById("technology-tools");
    STEP 15: DISPLAY TECHNOLOGY INFORMATION
 ========================================= */
 
+
 function showTechnology(technologyKey) {
 
     const technology = technologies[technologyKey];
@@ -520,15 +583,20 @@ function showTechnology(technologyKey) {
 
     technology.tools.forEach(function (tool) {
 
-        const toolTag = document.createElement("span");
+        const toolLink = document.createElement("a");
 
-        toolTag.textContent = tool;
+        toolLink.textContent = tool.name;
+        toolLink.href = tool.url;
+        toolLink.target = "_blank";
+        toolLink.rel = "noopener noreferrer";
+        toolLink.classList.add("technology-tool-link");
 
-        technologyTools.appendChild(toolTag);
+        technologyTools.appendChild(toolLink);
 
     });
 
 }
+
 
 
 /* =========================================

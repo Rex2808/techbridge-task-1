@@ -3049,3 +3049,540 @@ img {
     }
 
 }
+
+
+/* TASK COMPLETION UNDO BUTTON */
+
+.undo-task-btn {
+    background: #FFF0E6;
+    color: #B45309;
+    border: 1px solid #F5D0B5;
+    text-decoration: none;
+    cursor: pointer;
+    padding: 11px 16px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    transition: 0.2s ease;
+}
+
+.undo-task-btn:hover {
+    background: #FDE2CF;
+}
+
+
+/* =========================================
+   TECHBRIDGE SIDEBAR NAVIGATION
+========================================= */
+
+.site-header {
+    position: relative;
+    z-index: 1000;
+    background: #ffffff;
+}
+
+.nav-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    min-height: 85px;
+}
+
+.header-apply {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 11px 25px;
+    font-size: 13px;
+}
+
+/* HAMBURGER */
+
+.menu-toggle {
+    width: 45px;
+    height: 45px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    background: #f3f4f6;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    z-index: 1002;
+}
+
+.menu-toggle span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: #1f2937;
+    border-radius: 5px;
+    transition: 0.3s ease;
+}
+
+/* SIDEBAR */
+
+.site-sidebar {
+    position: fixed;
+    top: 0;
+    right: -320px;
+    width: 300px;
+    max-width: 85%;
+    height: 100vh;
+    background: #ffffff;
+    z-index: 1004;
+    padding: 25px;
+    box-shadow: -5px 0 25px rgba(0, 0, 0, 0.12);
+    transition: right 0.3s ease;
+    overflow-y: auto;
+}
+
+.site-sidebar.active {
+    right: 0;
+}
+
+.sidebar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 25px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.sidebar-header h2 {
+    font-size: 21px;
+    margin: 0;
+}
+
+.sidebar-close {
+    font-size: 30px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    color: #374151;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 25px;
+}
+
+.sidebar-nav a {
+    display: block;
+    padding: 13px 15px;
+    border-radius: 7px;
+    color: #374151;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    transition: 0.2s ease;
+}
+
+.sidebar-nav a:hover,
+.sidebar-nav a.active {
+    background: #fff0e6;
+    color: #e76f00;
+}
+
+/* SIDEBAR OVERLAY */
+
+.sidebar-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 1003;
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.3s ease;
+}
+
+.sidebar-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* PREVENT BACKGROUND SCROLL */
+
+body.sidebar-open {
+    overflow: hidden;
+}
+
+/* RESPONSIVE HEADER */
+
+@media (max-width: 600px) {
+    .nav-container {
+        min-height: 75px;
+        gap: 10px;
+    }
+
+    .nav-container .logo img {
+        max-width: 145px;
+        height: auto;
+    }
+
+    .header-apply {
+        padding: 9px 13px;
+        font-size: 11px;
+    }
+
+    .menu-toggle {
+        width: 40px;
+        height: 40px;
+    }
+}
+
+@media (max-width: 360px) {
+    .nav-container .logo img {
+        max-width: 115px;
+    }
+
+    .header-apply {
+        padding: 8px 10px;
+        font-size: 10px;
+    }
+}
+.header-apply:hover {
+    transform: translateX(-50%);
+}
+
+
+/* =========================================
+   TECHNOLOGY LEARNING RESOURCE LINKS
+========================================= */
+
+.technology-tool-link {
+    display: inline-flex;
+    align-items: center;
+    padding: 9px 15px;
+    margin: 5px;
+    background: #fff0e6;
+    color: #b45309;
+    border: 1px solid #f5d0b5;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+.technology-tool-link:hover {
+    background: #e76f00;
+    color: #ffffff;
+    border-color: #e76f00;
+    transform: translateY(-2px);
+}
+
+.technology-tool-link:focus-visible {
+    outline: 3px solid #e76f00;
+    outline-offset: 3px;
+}
+
+/* =========================================
+   TECHBRIDGE LIGHT / DARK THEME
+========================================= */
+
+/* DARK THEME VARIABLES */
+:root[data-theme="dark"] {
+    color-scheme: dark;
+
+    --primary: #48d12c;
+    --secondary: #25204f;
+    --dark: #f1f5f9;
+    --text: #c0cad8;
+    --white: #172033;
+    --background: #0f172a;
+    --border: #334155;
+}
+
+/* GENERAL BACKGROUNDS */
+:root[data-theme="dark"] body {
+    background: var(--background);
+    color: var(--dark);
+}
+
+:root[data-theme="dark"] .site-header,
+:root[data-theme="dark"] .site-sidebar,
+:root[data-theme="dark"] .program-card,
+:root[data-theme="dark"] .detailed-program-card,
+:root[data-theme="dark"] .challenge-card,
+:root[data-theme="dark"] .challenge-stat,
+:root[data-theme="dark"] .challenge-filters,
+:root[data-theme="dark"] .progress-card,
+:root[data-theme="dark"] .dashboard-task-card,
+:root[data-theme="dark"] .task-modal-content,
+:root[data-theme="dark"] .challenge-modal-content,
+:root[data-theme="dark"] .visual-card {
+    background: #172033;
+    color: var(--dark);
+}
+
+/* MAIN SECTION BACKGROUNDS */
+:root[data-theme="dark"] .programs,
+:root[data-theme="dark"] .program-details,
+:root[data-theme="dark"] .internship-roadmap,
+:root[data-theme="dark"] .challenge-section,
+:root[data-theme="dark"] .dashboard-page,
+:root[data-theme="dark"] .technology-content {
+    background: var(--background);
+}
+
+/* HEADINGS AND TEXT */
+:root[data-theme="dark"] h1,
+:root[data-theme="dark"] h2,
+:root[data-theme="dark"] h3,
+:root[data-theme="dark"] h4,
+:root[data-theme="dark"] .sidebar-header h2,
+:root[data-theme="dark"] .sidebar-close,
+:root[data-theme="dark"] .sidebar-nav a,
+:root[data-theme="dark"] .nav-links a,
+:root[data-theme="dark"] .main-nav a {
+    color: var(--dark);
+}
+
+:root[data-theme="dark"] p,
+:root[data-theme="dark"] li,
+:root[data-theme="dark"] label {
+    color: var(--text);
+}
+
+/* HERO SECTIONS */
+:root[data-theme="dark"] .hero,
+:root[data-theme="dark"] .programs-hero,
+:root[data-theme="dark"] .tasks-hero,
+:root[data-theme="dark"] .challenge-hero {
+    background: linear-gradient(135deg, #172033, #0f172a);
+}
+
+/* SIDEBAR */
+:root[data-theme="dark"] .sidebar-header {
+    border-bottom-color: var(--border);
+}
+
+:root[data-theme="dark"] .sidebar-nav a:hover,
+:root[data-theme="dark"] .sidebar-nav a.active {
+    background: #3a2b20;
+    color: #ffb36b;
+}
+
+/* HAMBURGER MENU */
+:root[data-theme="dark"] .menu-toggle {
+    background: #263449;
+}
+
+:root[data-theme="dark"] .menu-toggle span {
+    background: #f1f5f9;
+}
+
+/* TECHNOLOGY RESOURCE LINKS */
+:root[data-theme="dark"] .technology-tool-link {
+    background: #3a2b20;
+    color: #ffbd80;
+    border-color: #704c2b;
+}
+
+/* THEME BUTTON */
+.theme-toggle {
+    width: 40px;
+    height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--background);
+    color: var(--dark);
+    cursor: pointer;
+    font-size: 19px;
+}
+
+.theme-toggle:hover {
+    opacity: 0.8;
+}
+
+.sidebar-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* DARK THEME BUTTON CONTRAST FIX */
+
+:root[data-theme="dark"] .btn-secondary,
+:root[data-theme="dark"] .btn-outline,
+:root[data-theme="dark"] .hero .btn-outline {
+    color: #f1f5f9;
+    border-color: #64748b;
+}
+
+:root[data-theme="dark"] .btn-secondary:hover,
+:root[data-theme="dark"] .btn-outline:hover,
+:root[data-theme="dark"] .hero .btn-outline:hover {
+    background: #263449;
+    color: #ffffff;
+}
+
+/* DARK THEME - PROGRAMS HERO NOTE */
+
+:root[data-theme="dark"] .programs-hero-note {
+    color: #cbd5e1;
+}
+
+:root[data-theme="dark"] .programs-hero-note span:not(.hero-divider) {
+    color: #48d12c;
+}
+
+:root[data-theme="dark"] .programs-hero-note .hero-divider {
+    color: #64748b;
+}
+
+/* DARK THEME - SELECTED INTERNSHIP TRACK */
+
+:root[data-theme="dark"] .track-button.active {
+    background: #1e293b;
+    border-color: var(--primary);
+    color: #f1f5f9;
+}
+
+:root[data-theme="dark"] .track-button.active h3 {
+    color: #f1f5f9;
+}
+
+:root[data-theme="dark"] .track-button.active p {
+    color: #c0cad8;
+}
+
+/* DARK THEME - CHALLENGE OUTCOME HEADING */
+
+:root[data-theme="dark"] .challenge-outcome strong {
+    color: #8bdf78;
+}
+
+/* DARK THEME - MODAL DURATION */
+
+:root[data-theme="dark"] .modal-duration {
+    color: #8bdf78;
+}
+
+:root[data-theme="dark"] .modal-duration span {
+    color: #f1f5f9;
+}
+
+/* DARK THEME - DASHBOARD WELCOME SECTION */
+
+:root[data-theme="dark"] .intern-information div {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+:root[data-theme="dark"] .intern-information span {
+    color: #cbd5e1;
+}
+
+:root[data-theme="dark"] .intern-information strong {
+    color: #ffffff;
+}
+
+:root[data-theme="dark"] .intern-status {
+    color: #f1f5f9;
+    background: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.25);
+}
+
+/* DARK THEME - DASHBOARD TASK BUTTONS */
+
+:root[data-theme="dark"] .view-task-btn {
+    background: #334155;
+    color: #ffffff;
+    border: 1px solid #64748b;
+}
+
+:root[data-theme="dark"] .view-task-btn:hover {
+    background: #475569;
+    color: #ffffff;
+}
+
+:root[data-theme="dark"] .undo-task-btn {
+    background: #3a2b20;
+    color: #ffbd80;
+    border-color: #704c2b;
+}
+
+:root[data-theme="dark"] .undo-task-btn:hover {
+    background: #503923;
+}
+
+/* DARK THEME - DASHBOARD PROGRESS LABELS */
+
+:root[data-theme="dark"] .progress-bar-heading {
+    color: #f1f5f9;
+}
+
+:root[data-theme="dark"] .progress-bar-heading span {
+    color: #cbd5e1;
+}
+
+/* MOBILE HEADER - FINAL SPACING FIX */
+
+@media (max-width: 600px) {
+    .nav-container {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto auto;
+        align-items: center;
+        gap: 8px;
+        min-height: 75px;
+    }
+
+    .nav-container .logo img {
+        width: 120px;
+        max-width: 100%;
+    }
+
+    .header-apply {
+        position: static;
+        transform: none;
+        justify-self: center;
+        padding: 9px 12px;
+        font-size: 11px;
+        white-space: nowrap;
+    }
+
+    .header-apply:hover {
+        transform: none;
+    }
+
+    .menu-toggle {
+        justify-self: end;
+        width: 38px;
+        height: 38px;
+    }
+}
+
+/* MOBILE DARK THEME - HOMEPAGE HERO NOTE */
+
+@media (max-width: 600px) {
+    :root[data-theme="dark"] .programs-hero-note {
+        color: #cbd5e1;
+    }
+
+    :root[data-theme="dark"] .hero-note {
+        color: #cbd5e1;
+    }
+}
+
+/* MOBILE FIX - INTERNSHIP BENEFIT CARDS */
+
+@media (max-width: 600px) {
+    .benefits-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .benefit-card:last-child {
+        grid-column: auto;
+        width: 100%;
+        justify-self: stretch;
+    }
+}

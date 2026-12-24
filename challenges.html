@@ -13,55 +13,106 @@
 
 <body>
 
-    <!-- HEADER -->
-    <header class="header">
 
-        <div class="container navbar">
+<!-- HEADER -->
+<header class="site-header">
+    <div class="container nav-container">
 
-            <a href="index.html" class="logo">
-                <img src="./images/techbridge-logo.png"
-                     alt="TechBridge Logo">
-            </a>
+        <!-- LOGO -->
+        <a href="index.html" class="logo">
+            <img
+                src="./images/techbridge-logo.png"
+                alt="TechBridge Logo"
+            >
+        </a>
 
-            <input type="checkbox"
-                   id="menu-toggle"
-                   class="menu-toggle">
+        <!-- APPLY BUTTON -->
+        <a
+            href="https://forms.gle/8EbdSy5ttGfLZfjv5"
+            class="btn btn-primary header-apply"
+            target="_blank"
+            rel="noopener noreferrer"
+        >
+            Apply Now
+        </a>
 
-            <label for="menu-toggle"
-                   class="menu-icon"
-                   aria-label="Toggle navigation">
+        <!-- HAMBURGER BUTTON -->
+        <button
+            type="button"
+            class="menu-toggle"
+            id="menu-toggle"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="site-sidebar"
+        >
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
 
-                <span></span>
-                <span></span>
-                <span></span>
+    </div>
+</header>
 
-            </label>
+<!-- SIDEBAR OVERLAY -->
+<div class="sidebar-overlay" id="sidebar-overlay"></div>
 
-            <nav class="nav-links" aria-label="Main navigation">
+<!-- NAVIGATION SIDEBAR -->
+<aside class="site-sidebar" id="site-sidebar">
 
-                <a href="index.html#home">Home</a>
-                <a href="index.html#about">About</a>
-                <a href="programs.html">Programs</a>
-                <a href="tasks.html">Internship Tasks</a>
-                <a href="index.html#internship">Internship</a>
-                <a href="challenges.html" aria-current="page">Challenges</a>
-                <a href="dashboard.html">Dashboard</a>
-                <a href="index.html#contact">Contact</a>
 
-            </nav>
+<div class="sidebar-header">
+    <h2>TechBridge</h2>
 
-            <a href="https://forms.gle/8EbdSy5ttGfLZfjv5"
-               class="btn btn-primary nav-apply"
-               target="_blank"
-               rel="noopener noreferrer">
+    <div class="sidebar-header-actions">
 
-                Apply Now
+        <!-- THEME SWITCH -->
+        <button
+            type="button"
+            class="theme-toggle"
+            aria-label="Switch to dark mode"
+            title="Switch theme"
+        >
+            <span class="theme-icon">🌙</span>
+        </button>
 
-            </a>
+        <!-- CLOSE SIDEBAR -->
+        <button
+            type="button"
+            class="sidebar-close"
+            id="sidebar-close"
+            aria-label="Close navigation menu"
+        >
+            &times;
+        </button>
 
-        </div>
+    </div>
+</div>
 
-    </header>
+
+    <nav class="sidebar-nav">
+
+        <a href="index.html#home">Home</a>
+
+        <a href="index.html#about">About</a>
+
+        <a href="programs.html">Programs</a>
+
+        <a href="tasks.html">Internship Tasks</a>
+
+        <a href="index.html#internship">Internship</a>
+
+        <a href="challenges.html" class="active" aria-current="page">
+            Challenges
+        </a>
+
+        <a href="dashboard.html">Dashboard</a>
+
+        <a href="index.html#contact">Contact</a>
+
+    </nav>
+
+</aside>
+
 
 
     <!-- MAIN CONTENT -->
@@ -409,6 +460,8 @@
 
     <!-- TASK 5 JAVASCRIPT -->
     <script src="./challenges.js"></script>
+    <script src="./navigation.js"></script>
+    <script src="theme.js"></script>
 
 </body>
 

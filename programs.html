@@ -13,47 +13,104 @@
 
 <body>
 
-    <!-- Header -->
-    <header class="header">
-        <div class="container navbar">
 
-            <a href="index.html" class="logo">
-                <img src="images/techbridge-logo.png"
-                     alt="TechBridge Logo">
-            </a>
+<!-- HEADER -->
+<header class="site-header">
+    <div class="container nav-container">
 
-            <input type="checkbox"
-                   id="menu-toggle"
-                   class="menu-toggle">
+        <!-- LOGO -->
+        <a href="index.html" class="logo">
+            <img
+                src="./images/techbridge-logo.png"
+                alt="TechBridge Logo"
+            >
+        </a>
 
-            <label for="menu-toggle"
-                   class="menu-icon"
-                   aria-label="Toggle navigation">
-                <span></span>
-                <span></span>
-                <span></span>
-            </label>
+        <!-- APPLY BUTTON -->
+        <a
+            href="https://forms.gle/8EbdSy5ttGfLZfjv5"
+            class="btn btn-primary header-apply"
+            target="_blank"
+            rel="noopener noreferrer"
+        >
+            Apply Now
+        </a>
 
-            <nav class="nav-links">
-    <a href="index.html#home">Home</a>
-    <a href="index.html#about">About</a>
-    <a href="programs.html">Programs</a>
-    <a href="tasks.html">Internship Tasks</a>
-    <a href="index.html#internship">Internship</a>
-    <a href="challenges.html">Challenges</a>
-    <a href="dashboard.html">Dashboard</a>
-    <a href="index.html#contact">Contact</a>
-</nav>
+        <!-- HAMBURGER BUTTON -->
+        <button
+            type="button"
+            class="menu-toggle"
+            id="menu-toggle"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="site-sidebar"
+        >
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
 
-            <a href="https://forms.gle/8EbdSy5ttGfLZfjv5"
-               class="btn btn-primary nav-apply"
-               target="_blank"
-               rel="noopener noreferrer">
-                Apply Now
-            </a>
+    </div>
+</header>
 
-        </div>
-    </header>
+<!-- SIDEBAR OVERLAY -->
+<div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+<!-- NAVIGATION SIDEBAR -->
+<aside class="site-sidebar" id="site-sidebar">
+
+
+<div class="sidebar-header">
+    <h2>TechBridge</h2>
+
+    <div class="sidebar-header-actions">
+
+        <!-- THEME SWITCH -->
+        <button
+            type="button"
+            class="theme-toggle"
+            aria-label="Switch to dark mode"
+            title="Switch theme"
+        >
+            <span class="theme-icon">🌙</span>
+        </button>
+
+        <!-- CLOSE SIDEBAR -->
+        <button
+            type="button"
+            class="sidebar-close"
+            id="sidebar-close"
+            aria-label="Close navigation menu"
+        >
+            &times;
+        </button>
+
+    </div>
+</div>
+
+
+    <nav class="sidebar-nav">
+
+        <a href="index.html#home">Home</a>
+
+        <a href="index.html#about">About</a>
+
+        <a href="programs.html" class="active">Programs</a>
+
+        <a href="tasks.html">Internship Tasks</a>
+
+        <a href="index.html#internship">Internship</a>
+
+        <a href="challenges.html">Challenges</a>
+
+        <a href="dashboard.html">Dashboard</a>
+
+        <a href="index.html#contact">Contact</a>
+
+    </nav>
+
+</aside>
+
 
 
     <main>
@@ -435,6 +492,9 @@
         </div>
 
     </footer>
+
+    <script src="./navigation.js"></script>
+    <script src="theme.js"></script>
 
 </body>
 </html>
