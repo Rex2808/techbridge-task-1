@@ -1,0 +1,66 @@
+[
+  {
+    "id": 1,
+    "title": "Build the TechBridge Homepage",
+    "description": "Create a responsive homepage introducing TechBridge and its services.",
+    "status": "completed",
+    "objective": "Build the main landing page with navigation, hero section and essential website information.",
+    "deliverable": "A responsive TechBridge homepage."
+  },
+  {
+    "id": 2,
+    "title": "Build the TechBridge Programs Experience",
+    "description": "Develop a Programs page showcasing the official TechBridge internship programs.",
+    "status": "completed",
+    "objective": "Create a clear programs experience that introduces visitors to the available programs.",
+    "deliverable": "A responsive Programs page."
+  },
+  {
+    "id": 3,
+    "title": "Build the Internship Tasks Experience",
+    "description": "Create a page presenting internship assignments and their descriptions.",
+    "status": "completed",
+    "objective": "Help interns understand the tasks assigned throughout the internship.",
+    "deliverable": "A responsive Internship Tasks page."
+  },
+  {
+    "id": 4,
+    "title": "Build the Interactive Internship Roadmap",
+    "description": "Create an interactive roadmap for Data Analytics and Web Development.",
+    "status": "completed",
+    "objective": "Allow interns to explore tasks across both learning tracks without reloading the page.",
+    "deliverable": "An interactive two-track internship roadmap."
+  },
+  {
+    "id": 5,
+    "title": "Build the TechBridge Challenge Hub",
+    "description": "Create an interactive catalogue of practical challenges across two learning tracks.",
+    "status": "completed",
+    "objective": "Allow users to search, filter and explore challenge details.",
+    "deliverable": "A responsive Challenge Hub with filters and detail modals."
+  },
+  {
+    "id": 6,
+    "title": "Build the TechBridge Intern Dashboard",
+    "description": "Develop an interactive dashboard for monitoring internship progress and exploring technologies.",
+    "status": "in-progress",
+    "objective": "Build a dashboard with task tracking, progress calculations and an interactive technology explorer.",
+    "deliverable": "A responsive and interactive TechBridge Intern Dashboard."
+  },
+  {
+    "id": 7,
+    "title": "Upcoming Internship Task",
+    "description": "This assignment will be updated when the official Task 7 brief is released.",
+    "status": "not-started",
+    "objective": "Awaiting the official Task 7 requirements.",
+    "deliverable": "To be determined."
+  },
+  {
+    "id": 8,
+    "title": "Upcoming Internship Task",
+    "description": "This assignment will be updated when the official Task 8 brief is released.",
+    "status": "not-started",
+    "objective": "Awaiting the official Task 8 requirements.",
+    "deliverable": "To be determined."
+  }
+]

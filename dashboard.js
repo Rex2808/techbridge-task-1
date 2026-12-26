@@ -5,128 +5,29 @@
 ========================================= */
 
 
+
 /* =========================================
-   STEP 1: INTERNSHIP TASK DATA
+   STEP 1: API CONFIGURATION AND TASK STATE
 ========================================= */
 
-const internshipTasks = [
-    {
-        id: 1,
-        title: "Build the TechBridge Homepage",
-        description: "Create a responsive homepage introducing TechBridge and its services.",
-        status: "completed",
-        objective: "Build the main landing page with navigation, hero section and essential website information.",
-        deliverable: "A responsive TechBridge homepage."
-    },
-    {
-        id: 2,
-        title: "Build the TechBridge Programs Experience",
-        description: "Develop a Programs page showcasing the official TechBridge internship programs.",
-        status: "completed",
-        objective: "Create a clear programs experience that introduces visitors to the available programs.",
-        deliverable: "A responsive Programs page."
-    },
-    {
-        id: 3,
-        title: "Build the Internship Tasks Experience",
-        description: "Create a page presenting internship assignments and their descriptions.",
-        status: "completed",
-        objective: "Help interns understand the tasks assigned throughout the internship.",
-        deliverable: "A responsive Internship Tasks page."
-    },
-    {
-        id: 4,
-        title: "Build the Interactive Internship Roadmap",
-        description: "Create an interactive roadmap for Data Analytics and Web Development.",
-        status: "completed",
-        objective: "Allow interns to explore tasks across both learning tracks without reloading the page.",
-        deliverable: "An interactive two-track internship roadmap."
-    },
-    {
-        id: 5,
-        title: "Build the TechBridge Challenge Hub",
-        description: "Create an interactive catalogue of practical challenges across two learning tracks.",
-        status: "completed",
-        objective: "Allow users to search, filter and explore challenge details.",
-        deliverable: "A responsive Challenge Hub with filters and detail modals."
-    },
-    {
-        id: 6,
-        title: "Build the TechBridge Intern Dashboard",
-        description: "Develop an interactive dashboard for monitoring internship progress and exploring technologies.",
-        status: "in-progress",
-        previousStatus: "in-progress",
-        objective: "Build a dashboard with task tracking, progress calculations and an interactive technology explorer.",
-        deliverable: "A responsive and interactive TechBridge Intern Dashboard."
-    },
-    {
-        id: 7,
-        title: "Upcoming Internship Task",
-        description: "This assignment will be updated when the official Task 7 brief is released.",
-        status: "not-started",
-        previousStatus: "not-started",
-        objective: "Awaiting the official Task 7 requirements.",
-        deliverable: "To be determined."
-    },
-    {
-        id: 8,
-        title: "Upcoming Internship Task",
-        description: "This assignment will be updated when the official Task 8 brief is released.",
-        status: "not-started",
-        previousStatus: "not-started",
-        objective: "Awaiting the official Task 8 requirements.",
-        deliverable: "To be determined."
+const API_BASE_URL = "http://localhost:3000/api";
+
+let internshipTasks = [];
+
+
+
+
+// Previous statuses are maintained to support Undo Completion.
+function getPreviousStatus(task) {
+
+    if (task.previousStatus) {
+        return task.previousStatus;
     }
-];
 
-
-
-/* STEP 18: LOAD SAVED TASK PROGRESS */
-
-const savedProgress = localStorage.getItem("techbridgeTaskProgress");
-
-if (savedProgress) {
-
-    try {
-
-        const savedTasks = JSON.parse(savedProgress);
-
-        internshipTasks.forEach(function (task) {
-
-            const savedTask = savedTasks.find(function (saved) {
-                return saved.id === task.id;
-            });
-
-            if (savedTask) {
-                task.status = savedTask.status;
-
-                task.previousStatus =
-                    savedTask.previousStatus ||
-                    (task.id === 6 ? "in-progress" : "not-started");
-            }
-
-        });
-
-    } catch (error) {
-
-        console.error("Unable to load saved task progress:", error);
-
-    }
+    return task.id === 6 ? "in-progress" : "not-started";
 
 }
 
-
-
-// STEP 19: SAVE TASK PROGRESS
-
-function saveTaskProgress() {
-
-    localStorage.setItem(
-        "techbridgeTaskProgress",
-        JSON.stringify(internshipTasks)
-    );
-
-}
 
 
 
@@ -146,6 +47,17 @@ const progressLabel = document.getElementById("progress-label");
 
 const taskFilterButtons = document.querySelectorAll(".task-filter");
 
+
+// API connection and loading elements
+const apiStatusIndicator = document.getElementById("api-status-indicator");
+const apiStatusText = document.getElementById("api-status-text");
+
+const taskLoadingState = document.getElementById("task-loading-state");
+const taskErrorState = document.getElementById("task-error-state");
+const taskErrorMessage = document.getElementById("task-error-message");
+const retryTasksButton = document.getElementById("retry-tasks-btn");
+
+
 let activeTaskFilter = "all";
 
 
@@ -164,6 +76,77 @@ function getStatusLabel(status) {
     return labels[status] || "Unknown";
 
 }
+
+
+/* =========================================
+   STEP 4: FETCH TASKS FROM BACKEND API
+========================================= */
+
+function setBackendStatus(connected) {
+
+    apiStatusIndicator.classList.toggle("connected", connected);
+    apiStatusIndicator.classList.toggle("offline", !connected);
+
+    apiStatusText.textContent = connected
+        ? "Connected"
+        : "Offline";
+
+}
+
+
+async function fetchTasks() {
+
+    taskLoadingState.hidden = false;
+    taskErrorState.hidden = true;
+    taskGrid.innerHTML = "";
+    emptyState.hidden = true;
+
+    try {
+
+        const response = await fetch(`${API_BASE_URL}/tasks`);
+
+        if (!response.ok) {
+            throw new Error("Unable to retrieve tasks from the server.");
+        }
+
+        const result = await response.json();
+
+        if (!result.success || !Array.isArray(result.data)) {
+            throw new Error("Invalid task data received from the server.");
+        }
+
+        internshipTasks = result.data.map(task => ({
+            ...task,
+            previousStatus: getPreviousStatus(task)
+        }));
+
+        setBackendStatus(true);
+
+        updateDashboard();
+
+    } catch (error) {
+
+        console.error("Task API Error:", error);
+
+        setBackendStatus(false);
+
+        taskErrorMessage.textContent =
+            "Unable to load tasks. Please check your connection or try again.";
+
+        taskErrorState.hidden = false;
+
+    } finally {
+
+        taskLoadingState.hidden = true;
+
+    }
+
+}
+
+
+// Retry loading tasks
+retryTasksButton.addEventListener("click", fetchTasks);
+
 
 
 /* =========================================
@@ -397,9 +380,12 @@ taskModalOverlay.addEventListener("click", closeTaskModal);
 
 
 
-// STEP 11: TASK GRID INTERACTIONS
 
-taskGrid.addEventListener("click", function (event) {
+/* =========================================
+   STEP 11: API-POWERED TASK INTERACTIONS
+========================================= */
+
+taskGrid.addEventListener("click", async function (event) {
 
     // VIEW TASK DETAILS
 
@@ -409,13 +395,38 @@ taskGrid.addEventListener("click", function (event) {
 
         const taskId = Number(viewButton.dataset.taskId);
 
-        const selectedTask = internshipTasks.find(function (task) {
-            return task.id === taskId;
-        });
+        try {
 
-        if (!selectedTask) return;
+            const response = await fetch(
+                `${API_BASE_URL}/tasks/${taskId}`
+            );
 
-        openTaskModal(selectedTask, viewButton);
+            if (!response.ok) {
+                throw new Error("Unable to retrieve task details.");
+            }
+
+            const result = await response.json();
+
+            if (!result.success || !result.data) {
+                throw new Error("Invalid task response.");
+            }
+
+            const selectedTask = {
+                ...result.data,
+                previousStatus:
+                    internshipTasks.find(task => task.id === taskId)?.previousStatus
+                    || getPreviousStatus(result.data)
+            };
+
+            openTaskModal(selectedTask, viewButton);
+
+        } catch (error) {
+
+            console.error("View Task Error:", error);
+
+            alert("Unable to load task details. Please try again.");
+
+        }
 
         return;
     }
@@ -429,17 +440,55 @@ taskGrid.addEventListener("click", function (event) {
 
         const taskId = Number(completeButton.dataset.completeId);
 
-        const selectedTask = internshipTasks.find(function (task) {
-            return task.id === taskId;
-        });
+        const selectedTask = internshipTasks.find(
+            task => task.id === taskId
+        );
 
         if (!selectedTask || selectedTask.status === "completed") return;
 
-        selectedTask.previousStatus = selectedTask.status;
-        selectedTask.status = "completed";
+        const previousStatus = selectedTask.status;
 
-        saveTaskProgress();
-        updateDashboard();
+        completeButton.disabled = true;
+
+        try {
+
+            const response = await fetch(
+                `${API_BASE_URL}/tasks/${taskId}`,
+                {
+                    method: "PUT",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        status: "completed"
+                    })
+                }
+            );
+
+            if (!response.ok) {
+                throw new Error("Unable to update task status.");
+            }
+
+            const result = await response.json();
+
+            if (!result.success) {
+                throw new Error("Task update failed.");
+            }
+
+            selectedTask.status = result.data.status;
+            selectedTask.previousStatus = previousStatus;
+
+            updateDashboard();
+
+        } catch (error) {
+
+            console.error("Complete Task Error:", error);
+
+            alert("Unable to complete this task. Please try again.");
+
+            completeButton.disabled = false;
+
+        }
 
         return;
     }
@@ -453,20 +502,59 @@ taskGrid.addEventListener("click", function (event) {
 
         const taskId = Number(undoButton.dataset.undoId);
 
-        const selectedTask = internshipTasks.find(function (task) {
-            return task.id === taskId;
-        });
+        const selectedTask = internshipTasks.find(
+            task => task.id === taskId
+        );
 
         if (!selectedTask || selectedTask.status !== "completed") return;
 
-        selectedTask.status = selectedTask.previousStatus || "not-started";
+        const previousStatus = selectedTask.previousStatus || "not-started";
 
-        saveTaskProgress();
-        updateDashboard();
+        undoButton.disabled = true;
+
+        try {
+
+            const response = await fetch(
+                `${API_BASE_URL}/tasks/${taskId}`,
+                {
+                    method: "PUT",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        status: previousStatus
+                    })
+                }
+            );
+
+            if (!response.ok) {
+                throw new Error("Unable to restore task status.");
+            }
+
+            const result = await response.json();
+
+            if (!result.success) {
+                throw new Error("Task restoration failed.");
+            }
+
+            selectedTask.status = result.data.status;
+
+            updateDashboard();
+
+        } catch (error) {
+
+            console.error("Undo Task Error:", error);
+
+            alert("Unable to undo task completion. Please try again.");
+
+            undoButton.disabled = false;
+
+        }
 
     }
 
 });
+
 
 
 
@@ -626,10 +714,9 @@ technologyButtons.forEach(function (button) {
    STEP 17: INITIALIZE DASHBOARD
 ========================================= */
 
-// Display all internship tasks and calculate progress.
+// Load internship tasks from the backend API.
 
-updateDashboard();
-
+fetchTasks();
 // Display Next.js information by default.
 
 showTechnology("nextjs");

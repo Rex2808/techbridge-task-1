@@ -230,6 +230,38 @@
                     </p>
                 </div>
 
+
+<!-- API CONNECTION STATUS -->
+<div class="api-status-container">
+
+    <div class="api-status">
+        <span class="api-status-indicator" id="api-status-indicator"></span>
+
+        <span>
+            Backend Status:
+            <strong id="api-status-text">Connecting...</strong>
+        </span>
+    </div>
+
+</div>
+
+<!-- TASK LOADING STATE -->
+<div class="task-loading-state" id="task-loading-state">
+    <p>Loading internship tasks...</p>
+</div>
+
+<!-- TASK ERROR STATE -->
+<div class="task-error-state" id="task-error-state" hidden>
+    <p id="task-error-message">
+        Unable to load tasks. Please check your connection.
+    </p>
+
+    <button type="button" id="retry-tasks-btn" class="btn btn-primary">
+        Try Again
+    </button>
+</div>
+
+
                 <!-- TASK FILTERS -->
                 <div class="task-filters">
 
