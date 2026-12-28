@@ -1,5 +1,5 @@
-
-const API_BASE_URL = "http://localhost:3000/api";
+﻿
+const API_BASE_URL = "https://techbridge-task-api-sdut.onrender.com/api";
 
 const searchInput = document.getElementById("global-search");
 const searchSummary = document.getElementById("search-summary");
@@ -155,7 +155,7 @@ function searchResources() {
                     "INTERNSHIP TASK",
                     task.title,
                     task.description,
-                    `Task ${task.id} · ${task.status.replace("-", " ")}`,
+                    `Task ${task.id} Â· ${task.status.replace("-", " ")}`,
                     "dashboard.html"
                 )
             );
@@ -168,7 +168,7 @@ function searchResources() {
                 "PRACTICAL CHALLENGE",
                 challenge.title,
                 challenge.description,
-                `${challenge.trackName} · ${challenge.difficultyName}`,
+                `${challenge.trackName} Â· ${challenge.difficultyName}`,
                 "challenges.html"
             )
         );

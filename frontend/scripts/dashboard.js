@@ -1,4 +1,4 @@
-
+﻿
 /* =========================================
    TECHBRIDGE INTERN DASHBOARD
    TASK 6
@@ -10,7 +10,7 @@
    STEP 1: API CONFIGURATION AND TASK STATE
 ========================================= */
 
-const API_BASE_URL = "http://localhost:3000/api";
+const API_BASE_URL = "https://techbridge-task-api-sdut.onrender.com/api";
 
 let internshipTasks = [];
 
