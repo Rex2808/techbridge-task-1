@@ -1,4 +1,4 @@
-
+﻿
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,7 +8,7 @@
 
     <title>TechBridge | Bridging Learning to Real-World Experience</title>
 
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="./styles/style.css">
 </head>
 
 <body>
@@ -23,7 +23,7 @@
         <!-- LOGO -->
         <a href="#home" class="logo">
             <img
-                src="./images/techbridge-logo.png"
+                src="../assets/images/techbridge-logo.png"
                 alt="TechBridge Logo"
             >
         </a>
@@ -74,7 +74,7 @@
             aria-label="Switch to dark mode"
             title="Switch theme"
         >
-            <span class="theme-icon">🌙</span>
+            <span class="theme-icon">&#9790;</span>
         </button>
 
         <!-- CLOSE SIDEBAR -->
@@ -105,6 +105,7 @@
         <a href="challenges.html">Challenges</a>
 
         <a href="dashboard.html">Dashboard</a>
+        <a href="search.html">Search</a>
 
         <a href="#contact">Contact</a>
 
@@ -118,55 +119,57 @@
     <!-- Hero Section -->
     <main>
 
-        <section class="hero" id="home">
-            <div class="container hero-content">
+       
+<section class="hero" id="home">
+    <div class="container hero-content">
 
-                <div class="hero-text">
-                    <span class="eyebrow">WELCOME TO TECHBRIDGE</span>
+        <div class="hero-text">
+            <span class="eyebrow">TECHBRIDGE INTERN MANAGEMENT PLATFORM</span>
 
-                    <h1>
-                        Bridge the Gap Between
-                        <span>Learning and Real-World Experience.</span>
-                    </h1>
+            <h1>
+                Your Internship Journey,
+                <span>Organised. Tracked. Built for Growth.</span>
+            </h1>
 
-                    <p>
-                        Build practical technology skills, work on projects,
-                        and prepare yourself for opportunities in the digital world.
-                    </p>
+            <p>
+                Welcome to the TechBridge Intern Management Platform.
+                Track your internship progress, access practical tasks,
+                explore technical challenges and monitor your achievements
+                as you build real-world experience.
+            </p>
 
-                    <div class="hero-buttons">
-                        <a href="https://forms.gle/8EbdSy5ttGfLZfjv5"
-                           class="btn btn-primary"
-                           target="_blank" rel="noopener noreferrer">
-                            Explore Internship
-                        </a>
+            <div class="hero-buttons">
+                <a href="dashboard.html" class="btn btn-primary">
+                    View Dashboard
+                </a>
 
-                        <a href="programs.html" class="btn btn-outline">
-                            Explore Programs
-                        </a>
-                    </div>
-
-                    <p class="hero-tagline">
-                        Bridging Learning to Real-World Experience
-                    </p>
-                </div>
-
-                <div class="hero-visual">
-                    <div class="visual-card">
-                        <span class="visual-icon">💻</span>
-                        <h3>Learn by Building</h3>
-                        <p>Turn your knowledge into practical skills.</p>
-                    </div>
-
-                    <div class="visual-card visual-card-accent">
-                        <span class="visual-icon">📊</span>
-                        <h3>Grow Your Skills</h3>
-                        <p>Explore technology and develop your potential.</p>
-                    </div>
-                </div>
-
+                <a href="challenges.html" class="btn btn-outline">
+                    Explore Challenges
+                </a>
             </div>
-        </section>
+
+            <p class="hero-tagline">
+                Learn. Build. Practice. Grow.
+            </p>
+        </div>
+
+        <div class="hero-visual">
+            <div class="visual-card">
+                <span class="visual-icon">01</span>
+                <h3>Track Your Progress</h3>
+                <p>Monitor tasks, completed work and internship milestones.</p>
+            </div>
+
+            <div class="visual-card visual-card-accent">
+                <span class="visual-icon">02</span>
+                <h3>Build Practical Skills</h3>
+                <p>Complete projects and solve real-world technical challenges.</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
 
 
         <!-- About Section -->
@@ -187,6 +190,112 @@
         </section>
 
 
+<!-- PLATFORM OVERVIEW SECTION -->
+<section class="platform-overview section-padding" id="platform">
+    <div class="container">
+
+        <div class="section-heading">
+            <span class="eyebrow">YOUR INTERNSHIP WORKSPACE</span>
+            <h2>Everything You Need in One Platform</h2>
+            <p>
+                Access your internship tools, manage assignments,
+                track your achievements and develop practical skills.
+            </p>
+        </div>
+
+        <div class="platform-grid">
+
+            <article class="platform-card">
+                <div class="platform-card-icon">01</div>
+                <h3>Intern Dashboard</h3>
+                <p>
+                    Monitor your internship progress, completed tasks,
+                    remaining assignments and overall performance.
+                </p>
+                <a href="dashboard.html" class="platform-link">
+                    Open Dashboard &rarr;
+                </a>
+            </article>
+
+            <article class="platform-card">
+                <div class="platform-card-icon">02</div>
+                <h3>Task Management</h3>
+                <p>
+                    Access your eight internship tasks, view objectives,
+                    update completion status and monitor your progress.
+                </p>
+                <a href="dashboard.html" class="platform-link">
+                    Manage Tasks &rarr;
+                </a>
+            </article>
+
+            <article class="platform-card">
+                <div class="platform-card-icon">03</div>
+                <h3>Challenge Hub</h3>
+                <p>
+                    Explore practical Data Analytics and Web Development
+                    challenges and test your technical abilities.
+                </p>
+                <a href="challenges.html" class="platform-link">
+                    Explore Challenges &rarr;
+                </a>
+            </article>
+
+            <article class="platform-card">
+                <div class="platform-card-icon">04</div>
+                <h3>Learning Programs</h3>
+                <p>
+                    Discover the available TechBridge learning tracks
+                    and explore the skills covered in each program.
+                </p>
+                <a href="programs.html" class="platform-link">
+                    Explore Programs &rarr;
+                </a>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+
+
+<!-- PLATFORM STATISTICS -->
+<section class="platform-stats section-padding">
+    <div class="container">
+
+        <div class="section-heading">
+            <span class="eyebrow">THE PLATFORM AT A GLANCE</span>
+            <h2>Built for Practical Experience</h2>
+        </div>
+
+        <div class="stats-grid">
+
+            <div class="stat-item">
+                <h3>08</h3>
+                <p>Internship Tasks</p>
+            </div>
+
+            <div class="stat-item">
+                <h3>02</h3>
+                <p>Learning Tracks</p>
+            </div>
+
+            <div class="stat-item">
+                <h3>06+</h3>
+                <p>Practical Challenges</p>
+            </div>
+
+            <div class="stat-item">
+                <h3>01</h3>
+                <p>Integrated Platform</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+
         <!-- Programs Section -->
         <section class="programs section-padding" id="programs">
             <div class="container">
@@ -197,7 +306,7 @@
                 <div class="program-grid">
 
                     <article class="program-card">
-                        <span class="program-icon">📊</span>
+                        <span class="program-icon">DA</span>
                         <h3>Data Analytics</h3>
                         <p>
                             Develop practical data analytics skills and learn
@@ -206,12 +315,12 @@
                         </p>
 
                         <a href="programs.html" class="program-learn-more">
-                            Learn More →
+                            Learn More
                         </a>
                     </article>
 
                     <article class="program-card">
-                        <span class="program-icon">💻</span>
+                        <span class="program-icon">&lt;/&gt;</span>
                         <h3>Web Development</h3>
                         <p>
                             Develop web development skills through practical
@@ -220,7 +329,7 @@
                         </p>
 
                          <a href="programs.html" class="program-learn-more">
-                          Learn More →
+                          Learn More
                          </a>
                     </article>
 
@@ -301,7 +410,7 @@
         <div class="container footer-content">
 
             <div class="footer-brand">
-                <img src="images/techbridge-logo.png" alt="TechBridge Logo">
+                <img src="../assets/images/techbridge-logo.png" alt="TechBridge Logo">
 
                 <p>Bridging Learning to Real-World Experience</p>
 
@@ -334,7 +443,8 @@
             <p>&copy; 2026 TechBridge by Baselink Services Limited. All rights reserved.</p>
         </div>
     </footer>
-   <script src="./navigation.js"></script>
-   <script src="theme.js"></script>
+   <script src="./scripts/navigation.js"></script>
+   <script src="./scripts/theme.js"></script>
 </body>
 </html>
+

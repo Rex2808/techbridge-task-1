@@ -1,0 +1,130 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search | TechBridge Intern Platform</title>
+    <link rel="stylesheet" href="./styles/style.css">
+</head>
+<body>
+
+    <!-- HEADER -->
+<header class="site-header">
+    <div class="container nav-container">
+
+        <a href="index.html" class="logo">
+            <img
+                src="../assets/images/techbridge-logo.png"
+                alt="TechBridge Logo"
+            >
+        </a>
+
+        <button
+            type="button"
+            class="menu-toggle"
+            id="menu-toggle"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="site-sidebar"
+        >
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+    </div>
+</header>
+
+<!-- SIDEBAR OVERLAY -->
+<div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+<!-- NAVIGATION SIDEBAR -->
+<aside class="site-sidebar" id="site-sidebar">
+
+    <div class="sidebar-header">
+        <h2>TechBridge</h2>
+
+        <div class="sidebar-header-actions">
+
+            <button
+                type="button"
+                class="theme-toggle"
+                aria-label="Switch theme"
+                title="Switch theme"
+            >
+                <span class="theme-icon">&#9790;</span>
+            </button>
+
+            <button
+                type="button"
+                class="sidebar-close"
+                id="sidebar-close"
+                aria-label="Close navigation menu"
+            >
+                &times;
+            </button>
+
+        </div>
+    </div>
+
+    <nav class="sidebar-nav">
+        <a href="index.html">Home</a>
+        <a href="programs.html">About</a>
+        <a href="programs.html">Programs</a>
+        <a href="tasks.html">Internship Tasks</a>
+        <a href="challenges.html">Challenges</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="search.html" class="active">Search</a>
+    </nav>
+
+</aside>
+
+    <main class="search-page section-padding">
+        <div class="container">
+
+            <div class="search-page-heading">
+                <span class="eyebrow">TECHBRIDGE RESOURCE FINDER</span>
+                <h1>Find What You Need</h1>
+                <p>Search internship tasks and practical challenges in one place.</p>
+            </div>
+
+            <div class="global-search-box">
+                <input
+                    type="search"
+                    id="global-search"
+                    placeholder="Search tasks, challenges, skills or topics..."
+                    aria-label="Search tasks and challenges"
+                >
+            </div>
+
+            <div class="global-search-summary" id="search-summary" aria-live="polite">
+                Enter a keyword to explore available resources.
+            </div>
+
+            <section class="global-search-section">
+                <div class="global-search-section-heading">
+                    <h2>Internship Tasks</h2>
+                    <span id="task-result-count">0 results</span>
+                </div>
+                <div class="global-search-results" id="task-search-results"></div>
+            </section>
+
+            <section class="global-search-section">
+                <div class="global-search-section-heading">
+                    <h2>Practical Challenges</h2>
+                    <span id="challenge-result-count">0 results</span>
+                </div>
+                <div class="global-search-results" id="challenge-search-results"></div>
+            </section>
+
+        </div>
+    </main>
+
+<script src="./scripts/theme.js"></script>
+<script src="./scripts/challenge-data.js"></script>
+<script src="./scripts/search.js"></script>
+<script src="./scripts/navigation.js"></script>
+
+</body>
+</html>

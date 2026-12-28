@@ -46,7 +46,7 @@ const progressFill = document.getElementById("progress-fill");
 const progressLabel = document.getElementById("progress-label");
 
 const taskFilterButtons = document.querySelectorAll(".task-filter");
-
+const taskSearchInput = document.getElementById("task-search");
 
 // API connection and loading elements
 const apiStatusIndicator = document.getElementById("api-status-indicator");
@@ -265,16 +265,39 @@ function updateProgress() {
 
 function updateDashboard() {
 
+    // Preserve the user's current scroll position
+    const currentScrollY = window.scrollY;
+    const currentScrollX = window.scrollX;
+
     updateProgress();
+
+    const searchTerm = taskSearchInput.value.toLowerCase().trim();
 
     const filteredTasks = internshipTasks.filter(function (task) {
 
-        return activeTaskFilter === "all" ||
+        const matchesStatus =
+            activeTaskFilter === "all" ||
             task.status === activeTaskFilter;
+
+        const matchesSearch =
+            `task ${task.id}`.includes(searchTerm) ||
+        String(task.id).toLowerCase().includes(searchTerm) ||
+            task.title.toLowerCase().includes(searchTerm) ||
+            task.description.toLowerCase().includes(searchTerm) ||
+            getStatusLabel(task.status).toLowerCase().includes(searchTerm);
+
+        return matchesStatus && matchesSearch;
 
     });
 
     renderTasks(filteredTasks);
+
+    // Restore the scroll position after rendering
+    window.scrollTo({
+        top: currentScrollY,
+        left: currentScrollX,
+        behavior: "instant"
+    });
 
 }
 
@@ -282,6 +305,8 @@ function updateDashboard() {
 /* =========================================
    STEP 7: TASK FILTERING
 ========================================= */
+// Search tasks as the user types
+taskSearchInput.addEventListener("input", updateDashboard);
 
 taskFilterButtons.forEach(function (button) {
 

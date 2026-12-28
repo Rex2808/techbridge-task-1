@@ -1,4 +1,4 @@
-
+﻿
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,7 +7,7 @@
 
     <title>Intern Dashboard | TechBridge</title>
 
-    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="./styles/style.css">
 </head>
 
 <body>
@@ -21,7 +21,7 @@
         <!-- LOGO -->
         <a href="index.html" class="logo">
             <img
-                src="./images/techbridge-logo.png"
+                src="../assets/images/techbridge-logo.png"
                 alt="TechBridge Logo"
             >
         </a>
@@ -72,7 +72,7 @@
             aria-label="Switch to dark mode"
             title="Switch theme"
         >
-            <span class="theme-icon">🌙</span>
+            <span class="theme-icon">&#9790;</span>
         </button>
 
         <!-- CLOSE SIDEBAR -->
@@ -101,6 +101,8 @@
         <a href="challenges.html">Challenges</a>
 
         <a href="dashboard.html" class="active">Dashboard</a>
+
+        <a href="search.html">Search</a>
 
     </nav>
 
@@ -146,7 +148,7 @@
 
                     <div>
                         <span>Current Task</span>
-                        <strong>Task 6 — Intern Dashboard</strong>
+                        <strong>Task 6 &mdash; Intern Dashboard</strong>
                     </div>
 
                     <div>
@@ -259,6 +261,16 @@
     <button type="button" id="retry-tasks-btn" class="btn btn-primary">
         Try Again
     </button>
+</div>
+
+<!-- TASK SEARCH -->
+<div class="task-search">
+    <input
+        type="search"
+        id="task-search"
+        placeholder="Search tasks by title, description or number..."
+        aria-label="Search internship tasks"
+    >
 </div>
 
 
@@ -449,9 +461,10 @@
     </footer>
 
 
-    <script src="./dashboard.js"></script>
-    <script src="./navigation.js"></script>
-    <script src="theme.js"></script>
+    <script src="./scripts/dashboard.js"></script>
+    <script src="./scripts/navigation.js"></script>
+    <script src="./scripts/theme.js"></script>
 
 </body>
 </html>
+
